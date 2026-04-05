@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¡CORRE! — Spanish Bear Runner | Carlton Franks</title>
+<meta name="description" content="Learn Spanish while outrunning a polar bear through the Arctic and space! 10 levels of increasing difficulty. Free educational game by Carlton Franks.">
+<meta name="author" content="Carlton Franks">
+<meta name="keywords" content="spanish learning, educational game, language game, polar bear, Carlton Franks">
+<meta name="theme-color" content="#020B18">
+
+<!-- Open Graph / Social sharing -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="¡CORRE! — Spanish Bear Runner">
+<meta property="og:description" content="Learn Spanish while outrunning a polar bear! 10 levels, multiple bear types, and increasing Spanish difficulty.">
+<meta property="og:image" content="https://corre-game.vercel.app/og-image.png">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="¡CORRE! — Spanish Bear Runner">
+<meta name="twitter:description" content="Learn Spanish while outrunning a polar bear through the Arctic and space!">
+
+<!-- Performance & security -->
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐻‍❄️</text></svg>">
+<!--
+  ¡CORRE! — Spanish Bear Runner
+  © Carlton Franks | Cfranks518&#64;gmail&#46;com
+  All rights reserved. Unauthorized reproduction or distribution is prohibited.
+-->
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#020B18;font-family:system-ui,sans-serif}
+body{display:flex;justify-content:center;align-items:center;min-height:100vh;padding:8px}
+#wrap{position:relative;width:min(900px,100vw);max-width:100%}
+canvas{display:block;width:100%;height:auto;cursor:pointer;touch-action:none}
+.ov{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(2,8,24,0.96);padding:22px;text-align:center;overflow-y:auto;-webkit-overflow-scrolling:touch;z-index:10}
+.ov.on{display:flex}
+h1{color:#fff;font-size:clamp(18px,4vw,26px);font-weight:600}
+h2{color:#fff;font-size:clamp(16px,3vw,20px);font-weight:500}
+.sub{color:rgba(255,255,255,0.65);font-size:clamp(11px,2vw,13px);max-width:430px;line-height:1.65}
+.btn{padding:12px 24px;border-radius:8px;border:1px solid rgba(255,255,255,0.22);background:rgba(255,255,255,0.1);color:#fff;font-size:clamp(13px,2.5vw,15px);cursor:pointer;min-width:min(200px,80%);min-height:48px;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none}
+.btn:active{background:rgba(255,255,255,0.25)}
+.pri{background:#1D4ED8!important;border-color:#3B82F6!important}
+.pri:active{background:#1E40AF!important}
+#qcard{background:#fff;border-radius:12px;padding:16px 20px;width:min(430px,95%);display:flex;flex-direction:column;align-items:center;gap:8px}
+.ql{font-size:11px;color:#999}
+.qe{font-size:46px;line-height:1.1}
+.qw{font-size:clamp(16px,3vw,22px);font-weight:700;color:#111}
+.qwn{font-size:11px;font-weight:500;color:#DC2626;padding:3px 10px;background:#FEE2E2;border-radius:20px}
+#qopts{display:flex;flex-direction:column;gap:7px;width:100%}
+.qo{padding:12px 14px;border-radius:8px;border:1px solid #ddd;background:#fff;color:#111;font-size:13px;cursor:pointer;text-align:left;min-height:48px;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none}
+.qo:active{background:#f0f0f0}
+.qo.ok{background:#D1FAE5!important;border-color:#34D399!important;color:#065F46!important}
+.qo.no{background:#FEE2E2!important;border-color:#F87171!important;color:#991B1B!important}
+.ibox{background:rgba(255,255,255,0.07);border-radius:10px;border:1px solid rgba(255,255,255,0.12);padding:12px 16px;max-width:450px;width:100%;text-align:left}
+.ibox p{font-size:13px;color:rgba(255,255,255,0.72);line-height:1.6;margin-bottom:5px}
+.ibox p:last-child{margin:0}
+.ibox b{color:rgba(255,255,255,0.92)}
+.lbs{display:flex;gap:6px}
+.lb{padding:8px 14px;border-radius:6px;border:1px solid rgba(255,255,255,0.18);background:transparent;color:rgba(255,255,255,0.5);cursor:pointer;font-size:13px;min-height:44px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.lb.on{background:rgba(255,255,255,0.15);color:#fff}
+.badge{display:inline-block;padding:3px 12px;border-radius:20px;background:rgba(37,99,235,0.28);border:1px solid rgba(59,130,246,0.4);color:#93C5FD;font-size:13px;margin-top:4px}
+.pkcard{background:rgba(255,255,255,0.08);border:1.5px solid rgba(255,255,255,0.18);border-radius:10px;padding:10px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.pkcard.sel{background:rgba(37,99,235,0.32);border-color:#3B82F6}
+.pkcard.sel .pkes{color:#93C5FD}
+.pkcard.sel .pkword{color:#fff}
+.pkes{font-size:30px;line-height:1.1}
+.pkword{font-size:13px;font-weight:600;color:rgba(255,255,255,0.85);text-align:center}
+#pickbtn:disabled{opacity:0.35;cursor:not-allowed}
+#gctrl{position:absolute;top:44px;left:0;right:0;display:none;justify-content:space-between;align-items:center;padding:2px 6px;pointer-events:none;z-index:5}
+#gctrl.on{display:flex}
+#gctrl button{pointer-events:all;padding:5px 13px;border-radius:6px;border:1px solid rgba(255,255,255,0.22);background:rgba(2,8,24,0.72);color:rgba(255,255,255,0.88);font-size:12px;font-weight:600;cursor:pointer;min-height:32px;-webkit-tap-highlight-color:transparent;letter-spacing:0.03em}
+#gctrl button:active{background:rgba(255,255,255,0.18)}
+#gbtn-exit{color:#F87171;border-color:rgba(248,113,113,0.35)}
+#gbtn-pause{color:#FCD34D;border-color:rgba(252,211,77,0.35)}
+</style>
+</head>
+<body>
+<div id="wrap">
+<canvas id="c" width="1200" height="630"></canvas>
+
+<!-- IN-GAME CONTROLS (exit + pause) -->
+<div id="gctrl">
+  <button id="gbtn-exit" onclick="exitToMenu()">✕ Exit</button>
+  <button id="gbtn-pause" onclick="togglePause()">⏸ Pause</button>
+</div>
+
+<!-- PAUSED -->
+<div class="ov" id="opause">
+  <div style="font-size:48px">⏸</div>
+  <h1>Paused / Pausado</h1>
+  <button class="btn pri" onclick="togglePause()">▶ Resume / Continuar</button>
+  <button class="btn" onclick="exitToMenu()">✕ Exit to Menu</button>
+</div>
+
+<!-- MENU -->
+<div class="ov on" id="omenu">
+  <div style="font-size:52px">🐻‍❄️</div>
+  <h1>¡CORRE! &nbsp; RUN!</h1>
+  <p class="sub">Learn Spanish while outrunning a polar bear through the Arctic and space!</p>
+  <button class="btn" onclick="showOv('inst')">Instructions / Instrucciones</button>
+  <button class="btn pri" onclick="startGame()">▶ Play / Jugar</button>
+  <button class="btn" onclick="showOv('about')" style="margin-top:2px">About / Acerca de</button>
+  <p style="font-size:11px;color:rgba(255,255,255,0.28);margin-top:6px;letter-spacing:0.03em">© Carlton Franks &nbsp;·&nbsp; <span id="menu-email"></span></p>
+</div>
+
+<!-- INSTRUCTIONS -->
+<div class="ov" id="oinst">
+  <h2>How to Play / Cómo Jugar</h2>
+  <div class="lbs">
+    <button class="lb on" id="lben" onclick="setLang('en')">EN</button>
+    <button class="lb" id="lbes" onclick="setLang('es')">ES</button>
+  </div>
+  <div class="ibox" id="ien">
+    <p><b>Jump:</b> Press SPACE or tap the screen to jump over obstacles</p>
+    <p><b>Quiz:</b> When a Spanish word appears, pick the correct English meaning from 3 choices</p>
+    <p><b>Timer:</b> 45 seconds per level — reach the finish line in time!</p>
+    <p><b>Correct answer:</b> Earn points + bear gets pushed back! <b>Wrong answer:</b> −5 points + bear lunges forward!</p>
+    <p><b>Hit an obstacle:</b> −1 point + bear moves closer. Stay on your feet!</p>
+    <p><b>10 levels</b> with increasing Spanish difficulty!</p>
+  </div>
+  <div class="ibox" id="ies" style="display:none">
+    <p><b>Saltar:</b> Presiona ESPACIO o toca la pantalla para saltar obstáculos</p>
+    <p><b>Quiz:</b> Elige el significado correcto en inglés entre 3 opciones</p>
+    <p><b>Tiempo:</b> 45 segundos — ¡llega a la meta a tiempo!</p>
+    <p><b>Respuesta correcta:</b> ¡Ganas puntos y el oso retrocede! <b>Incorrecta:</b> −5 puntos y el oso avanza!</p>
+    <p><b>Choca con un obstáculo:</b> −1 punto y el oso se acerca. ¡No te tropieces!</p>
+    <p><b>10 niveles</b> con dificultad creciente en español!</p>
+  </div>
+  <button class="btn" onclick="showOv('menu')">← Back / Volver</button>
+</div>
+
+<!-- QUIZ -->
+<div class="ov" id="oquiz">
+  <div id="qcard">
+    <p class="ql" id="qlabel">What does this mean? / ¿Qué significa?</p>
+    <div class="qe" id="qemoji"></div>
+    <p class="qw" id="qword"></p>
+    <div class="qwn">🐻 Bear approaching! / ¡El oso se acerca!</div>
+    <div id="qopts"></div>
+  </div>
+</div>
+
+<!-- LEVEL COMPLETE -->
+<div class="ov" id="olvl">
+  <div style="font-size:52px">🎉</div>
+  <h1>¡Nivel Completo! Level Complete!</h1>
+  <div id="lstats"></div>
+  <button class="btn pri" id="nextbtn" onclick="doNextLevel()">Next Level / Siguiente →</button>
+</div>
+
+<!-- BONUS ROUND -->
+<div class="ov" id="obonus">
+  <div id="bcard" style="background:#fff;border-radius:12px;padding:16px 20px;width:min(430px,95%);display:flex;flex-direction:column;align-items:center;gap:8px">
+    <p style="font-size:11px;color:#999">Bonus Round! / ¡Ronda Bonus!</p>
+    <div id="bprogress" style="font-size:12px;font-weight:600;color:#1D4ED8;padding:3px 12px;background:#EFF6FF;border-radius:20px;border:1px solid #BFDBFE"></div>
+    <div id="bemoji" style="font-size:46px;line-height:1.1"></div>
+    <p id="bword" style="font-size:clamp(16px,3vw,22px);font-weight:700;color:#111"></p>
+    <div style="font-size:11px;font-weight:500;color:#059669;padding:3px 10px;background:#D1FAE5;border-radius:20px">⭐ Bonus points! No bear penalty!</div>
+    <div id="bopts" style="display:flex;flex-direction:column;gap:7px;width:100%"></div>
+  </div>
+</div>
+
+<!-- WORD PICK -->
+<div class="ov" id="opick">
+  <h2>Choose Your 2 Words! / ¡Elige tus 2 Palabras!</h2>
+  <p class="sub" style="margin-top:-4px">These words will follow you for the <b style="color:#93C5FD">rest of the game</b> — choose wisely!</p>
+  <p class="sub" style="margin-top:-6px;font-size:11px;color:rgba(255,255,255,0.4)">¡Estas palabras te acompañarán por el resto del juego!</p>
+  <div id="pickgrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(460px,95%);margin:4px 0"></div>
+  <p id="pickhint" style="font-size:12px;color:rgba(255,255,255,0.48)">Select 2 words / Selecciona 2 palabras</p>
+  <button class="btn pri" id="pickbtn" onclick="confirmPick()" disabled>Confirm / Confirmar ✓</button>
+</div>
+
+<!-- ABOUT -->
+<div class="ov" id="oabout">
+  <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:14px;padding:20px 22px;width:min(480px,95%);display:flex;flex-direction:column;align-items:center;gap:12px">
+    <img src="data:image/jpeg;base64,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" style="width:88px;height:88px;border-radius:50%;object-fit:cover;border:2.5px solid rgba(255,255,255,0.22);flex-shrink:0" alt="Carlton Franks" style="width:88px;height:88px;border-radius:50%;object-fit:cover;border:2.5px solid rgba(255,255,255,0.22);flex-shrink:0" onerror="this.style.display='none'">
+    <div style="text-align:center">
+      <p style="font-size:17px;font-weight:600;color:#fff;margin:0 0 2px">Carlton Franks</p>
+      <p style="font-size:12px;color:rgba(255,255,255,0.52);margin:0">Technical SaaS Operator &amp; AI Enthusiast</p>
+    </div>
+    <p style="font-size:13px;color:rgba(255,255,255,0.72);line-height:1.65;text-align:left;margin:0">
+      I am a technical SaaS operator managing a <strong style="color:rgba(255,255,255,0.9)">$7M ARR portfolio</strong>, where I bridge the gap between complex engineering and high-growth customer success. Beyond driving retention, I apply the same analytical rigor to Bitcoin and Ethereum investing as I do to portfolio risk management. My current mission is mastering <strong style="color:rgba(255,255,255,0.9)">Generative AI and Prompt Engineering</strong> to architect the next generation of automated, data-driven client outcomes.
+    </p>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center">
+      <span style="padding:4px 11px;border-radius:20px;background:rgba(37,99,235,0.28);border:1px solid rgba(59,130,246,0.38);color:#93C5FD;font-size:11px">SaaS Operations</span>
+      <span style="padding:4px 11px;border-radius:20px;background:rgba(37,99,235,0.28);border:1px solid rgba(59,130,246,0.38);color:#93C5FD;font-size:11px">Generative AI</span>
+      <span style="padding:4px 11px;border-radius:20px;background:rgba(37,99,235,0.28);border:1px solid rgba(59,130,246,0.38);color:#93C5FD;font-size:11px">Prompt Engineering</span>
+      <span style="padding:4px 11px;border-radius:20px;background:rgba(37,99,235,0.28);border:1px solid rgba(59,130,246,0.38);color:#93C5FD;font-size:11px">Bitcoin &amp; Ethereum</span>
+      <span style="padding:4px 11px;border-radius:20px;background:rgba(37,99,235,0.28);border:1px solid rgba(59,130,246,0.38);color:#93C5FD;font-size:11px">Customer Success</span>
+    </div>
+    <p style="font-size:12px;color:rgba(255,255,255,0.4);margin:0">✉ &nbsp;<span id="about-email"></span></p>
+    <p style="font-size:10px;color:rgba(255,255,255,0.22);margin:0">© Carlton Franks — All rights reserved</p>
+  </div>
+  <button class="btn" onclick="showOv('menu')" style="margin-top:4px">← Back / Volver</button>
+</div>
+
+<!-- GAME OVER -->
+<div class="ov" id="oover">
+  <div style="font-size:52px">😱</div>
+  <h1>¡Te atraparon! / Caught!</h1>
+  <p class="sub" id="oreason"></p>
+  <button class="btn pri" onclick="initLevel()">Try Again / Intentar de Nuevo</button>
+  <button class="btn" onclick="showOv('menu')">Menu</button>
+</div>
+
+<!-- WIN -->
+<div class="ov" id="owin">
+  <div style="font-size:52px">🏆</div>
+  <h1>¡Ganaste! / You Win!</h1>
+  <p class="sub">You mastered all 10 levels of Spanish!</p>
+  <p class="sub">¡Dominaste los 10 niveles de español!</p>
+  <p id="winscore" style="font-size:20px;color:#93C5FD;font-weight:600;margin:4px 0"></p>
+  <button class="btn pri" onclick="startGame()">Play Again / Jugar de Nuevo</button>
+  <button class="btn" onclick="showOv('menu')">Menu</button>
+</div>
+</div>
+
+<script>
+// ── Constants ────────────────────────────────────────────────────────────────
+var W=800,H=420,GY=340,PX=170;
+var GRAV=0.58, JVY=-13.5;
+var LDIST=2200, LTIME=45;
+
+// ── Word Bank ─────────────────────────────────────────────────────────────────
+var WORDS=[
+  [{es:'la luna',en:'the moon',img:'🌙',w:['the sun','the cloud']},{es:'el sol',en:'the sun',img:'☀️',w:['the moon','the star']},{es:'la reina',en:'the queen',img:'👑',w:['the king','the princess']},{es:'el oso',en:'the bear',img:'🐻',w:['the wolf','the fox']},{es:'el pez',en:'the fish',img:'🐟',w:['the bird','the whale']}],
+  [{es:'la casa',en:'the house',img:'🏠',w:['the school','the garden']},{es:'el perro',en:'the dog',img:'🐶',w:['the cat','the wolf']},{es:'la flor',en:'the flower',img:'🌸',w:['the tree','the leaf']},{es:'el árbol',en:'the tree',img:'🌲',w:['the flower','the rock']},{es:'la estrella',en:'the star',img:'⭐',w:['the sun','the moon']}],
+  [{es:'rojo',en:'red',img:'🔴',w:['blue','green']},{es:'azul',en:'blue',img:'🔵',w:['red','yellow']},{es:'la nieve',en:'the snow',img:'❄️',w:['the ice','the rain']},{es:'el fuego',en:'the fire',img:'🔥',w:['the water','the wind']},{es:'amarillo',en:'yellow',img:'🟡',w:['blue','green']}],
+  [{es:'el pingüino',en:'the penguin',img:'🐧',w:['the seal','the whale']},{es:'la foca',en:'the seal',img:'🦭',w:['the penguin','the dolphin']},{es:'el lobo',en:'the wolf',img:'🐺',w:['the bear','the fox']},{es:'el águila',en:'the eagle',img:'🦅',w:['the hawk','the owl']},{es:'el tiburón',en:'the shark',img:'🦈',w:['the whale','the dolphin']}],
+  [{es:'la manzana',en:'the apple',img:'🍎',w:['the orange','the banana']},{es:'el pan',en:'the bread',img:'🍞',w:['the cake','the rice']},{es:'la leche',en:'the milk',img:'🥛',w:['the water','the juice']},{es:'el queso',en:'the cheese',img:'🧀',w:['the butter','the cream']},{es:'el agua',en:'the water',img:'💧',w:['the juice','the milk']}],
+  [{es:'correr',en:'to run',img:'🏃',w:['to jump','to swim']},{es:'saltar',en:'to jump',img:'⬆️',w:['to run','to fly']},{es:'comer',en:'to eat',img:'🍽️',w:['to drink','to cook']},{es:'dormir',en:'to sleep',img:'😴',w:['to rest','to dream']},{es:'nadar',en:'to swim',img:'🏊',w:['to run','to dive']}],
+  [{es:'frío',en:'cold',img:'🥶',w:['hot','warm']},{es:'caliente',en:'hot',img:'🥵',w:['cold','cool']},{es:'grande',en:'big',img:'🐘',w:['small','tall']},{es:'pequeño',en:'small',img:'🐜',w:['big','short']},{es:'rápido',en:'fast',img:'⚡',w:['slow','steady']}],
+  [{es:'buenos días',en:'good morning',img:'🌅',w:['good night','good afternoon']},{es:'buenas noches',en:'good night',img:'🌙',w:['good morning','good evening']},{es:'por favor',en:'please',img:'🙏',w:['thank you',"you're welcome"]},{es:'gracias',en:'thank you',img:'😊',w:['please','sorry']},{es:'lo siento',en:"I'm sorry",img:'😔',w:['thank you','excuse me']}],
+  [{es:'Tengo frío',en:'I am cold',img:'🥶',w:['I am hot','I am tired']},{es:'¡Corre rápido!',en:'Run fast!',img:'💨',w:['Jump high!','Stop now!']},{es:'¡Ayúdame!',en:'Help me!',img:'🆘',w:['Catch me!','Find me!']},{es:'Hace viento',en:'It is windy',img:'🌬️',w:['It is cold','It is raining']},{es:'El oso viene',en:'The bear comes',img:'🐻',w:['The bear sleeps','The bear eats']}],
+  [{es:'¡Soy el campeón!',en:'I am the champion!',img:'🏆',w:['I am the winner!','I am the best!']},{es:'El oso polar es peligroso',en:'The polar bear is dangerous',img:'🐻‍❄️',w:['The polar bear is friendly','The polar bear is slow']},{es:'¡Llegué a la meta!',en:'I reached the finish!',img:'🏁',w:['I won the race!','I crossed the line!']},{es:'Necesito escapar',en:'I need to escape',img:'🚪',w:['I need to hide','I need to run']},{es:'¡Vamos! ¡Tú puedes!',en:"Let's go! You can do it!",img:'💪',w:['Go away! Stop it!','Come here! Try harder!']}]
+];
+
+// ── Bonus Words (shown after Level 2) ────────────────────────────────────────
+var BONUS_WORDS=[
+  {es:'el gato',en:'the cat',img:'🐱',w:['the dog','the rabbit']},
+  {es:'la mesa',en:'the table',img:'🪑',w:['the chair','the door']},
+  {es:'el libro',en:'the book',img:'📚',w:['the pen','the paper']},
+  {es:'la ventana',en:'the window',img:'🪟',w:['the door','the wall']},
+  {es:'el niño',en:'the boy',img:'👦',w:['the girl','the man']},
+  {es:'la noche',en:'the night',img:'🌃',w:['the day','the dawn']},
+  {es:'el cielo',en:'the sky',img:'🌤️',w:['the cloud','the rain']}
+];
+
+// ── Environments ──────────────────────────────────────────────────────────────
+var ENVS=[
+  {n:'arctic', s0:'#7AC8E8',s1:'#C5E8FF',g:'#C0D8EE',gt:'#DDEEFF',par:'snow'},
+  {n:'space',  s0:'#050012',s1:'#0C0030',g:'#383848',gt:'#505068',par:'star'},
+  {n:'aurora', s0:'#031A1A',s1:'#083A3A',g:'#6AAFB8',gt:'#88C8D8',par:'snow'},
+  {n:'blizzard',s0:'#6A7C90',s1:'#9AB0C0',g:'#D0DFF0',gt:'#EAF2FF',par:'hsnow'}
+];
+
+// ── State ─────────────────────────────────────────────────────────────────────
+var cv,cx;
+var gs='menu';
+var lv=0,totSc=0,lvSc=0;
+var timer=0,dist=0,scrollX=0,gt=0;
+var env=null;
+var pl={},br={};
+var obs=[],nextObs=0;
+var pts=[];
+var wq=[],nextWord=0;
+var stumbCd=0;
+var shk={x:0,y:0,t:0};
+var lastTs=0;
+var qLocked=false;
+var bonusQueue=[],bonusIdx=0,bonusLocked=false;
+var pickedWords=[],pickSelected=[];
+var glimpses=[],nextGlimpse=7;
+
+// ── Helpers ───────────────────────────────────────────────────────────────────
+function shuf(a){
+  var b=a.slice();
+  for(var i=b.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var tmp=b[i];b[i]=b[j];b[j]=tmp;}
+  return b;
+}
+
+function showOv(id){
+  var keys=['menu','inst','quiz','bonus','pick','about','pause','lvl','over','win'];
+  for(var i=0;i<keys.length;i++){
+    var el=document.getElementById('o'+keys[i]);
+    if(el) el.className='ov'+(keys[i]===id?' on':'');
+  }
+  if(id==='menu') gs='menu';
+}
+
+function setLang(l){
+  document.getElementById('ien').style.display=l==='en'?'block':'none';
+  document.getElementById('ies').style.display=l==='es'?'block':'none';
+  document.getElementById('lben').className='lb'+(l==='en'?' on':'');
+  document.getElementById('lbes').className='lb'+(l==='es'?' on':'');
+}
+
+function showGameControls(visible){
+  var el=document.getElementById('gctrl');
+  if(el) el.className=visible?'on':'';
+}
+
+function exitToMenu(){
+  gs='menu';
+  showGameControls(false);
+  document.getElementById('gbtn-pause').textContent='⏸ Pause';
+  showOv('menu');
+}
+
+function togglePause(){
+  if(gs==='playing'){
+    gs='paused';
+    document.getElementById('gbtn-pause').textContent='▶ Resume';
+    showOv('pause');
+  } else if(gs==='paused'){
+    gs='playing';
+    document.getElementById('gbtn-pause').textContent='⏸ Pause';
+    showOv('__none__');
+  }
+}
+
+// ── Game Flow ─────────────────────────────────────────────────────────────────
+function startGame(){lv=0;totSc=0;pickedWords=[];initLevel();}
+
+function initLevel(){
+  timer=LTIME; dist=0; scrollX=0; gt=0;
+  pl={y:GY,vy:0,gr:true,t:0};
+  br={x:-500, spd:14+lv*3};
+  obs=[]; nextObs=430;
+  wq=shuf(WORDS[lv].slice());
+  // From level 3 onward, inject the player's 2 chosen words into every level
+  if(lv>=2&&pickedWords.length>0){
+    wq=shuf(wq.concat(pickedWords));
+  }
+  nextWord=350;
+  lvSc=0; stumbCd=0; shk={x:0,y:0,t:0};
+  glimpses=[]; nextGlimpse=3.5+Math.random()*2.5;
+  qLocked=false;
+  env=ENVS[Math.floor(Math.random()*ENVS.length)];
+  makePts();
+  gs='playing';
+  showOv('__none__');
+  showGameControls(true);
+  document.getElementById('gbtn-pause').textContent='⏸ Pause';
+}
+
+function doNextLevel(){
+  totSc+=lvSc; lv++;
+  if(lv>=10){
+    document.getElementById('winscore').textContent='Total Score: '+totSc;
+    showOv('win');
+  } else if(lv===2){
+    // Bonus round between level 2 and level 3
+    bonusQueue=shuf(BONUS_WORDS.slice()).slice(0,2);
+    bonusIdx=0; bonusLocked=false;
+    showBonus();
+  } else {
+    initLevel();
+  }
+}
+
+function doGameOver(reason){
+  gs='over';
+  showGameControls(false);
+  document.getElementById('oreason').textContent=
+    reason==='time'?'You ran out of time! / ¡Se acabó el tiempo!':
+                    'The polar bear caught you! / ¡El oso polar te atrapó!';
+  showOv('over');
+}
+
+function doLevelDone(){
+  gs='done';
+  showGameControls(false);
+  var bon=Math.floor(timer)*5;
+  lvSc+=bon;
+  document.getElementById('lstats').innerHTML=
+    '<p style="color:rgba(255,255,255,0.82);font-size:15px;margin:2px 0">Score: '+lvSc+' pts &nbsp;(+'+bon+' time bonus)</p>'+
+    '<div class="badge">Level '+(lv+1)+' / 10</div>';
+  document.getElementById('nextbtn').textContent=
+    lv>=9?'Finish! / ¡Terminar! 🏆':'Next Level / Siguiente →';
+  showOv('lvl');
+}
+
+// ── Bonus Round ───────────────────────────────────────────────────────────────
+function showBonus(){
+  var word=bonusQueue[bonusIdx];
+  bonusLocked=false;
+  document.getElementById('bprogress').textContent='Word '+(bonusIdx+1)+' of '+bonusQueue.length+' / Palabra '+(bonusIdx+1)+' de '+bonusQueue.length;
+  document.getElementById('bemoji').textContent=word.img;
+  document.getElementById('bword').textContent=word.es;
+  var opts=shuf([word.en].concat(word.w));
+  var od=document.getElementById('bopts'); od.innerHTML='';
+  for(var i=0;i<opts.length;i++){
+    (function(opt){
+      var b=document.createElement('button');
+      b.className='qo'; b.textContent=opt;
+      b.onclick=function(){answerBonus(opt,word.en,b,od);};
+      od.appendChild(b);
+    })(opts[i]);
+  }
+  showOv('bonus');
+}
+
+function answerBonus(chosen,correct,btn,od){
+  if(bonusLocked) return;
+  bonusLocked=true;
+  var btns=od.querySelectorAll('.qo');
+  for(var i=0;i<btns.length;i++) btns[i].onclick=null;
+  if(chosen===correct){
+    btn.classList.add('ok');
+    totSc+=25;
+  } else {
+    btn.classList.add('no');
+    for(var j=0;j<btns.length;j++){if(btns[j].textContent===correct) btns[j].classList.add('ok');}
+  }
+  setTimeout(nextBonus,900);
+}
+
+function nextBonus(){
+  bonusIdx++;
+  if(bonusIdx<bonusQueue.length){
+    showBonus();
+  } else {
+    // All bonus words done — show the word pick screen
+    showWordPick();
+  }
+}
+
+// ── Word Pick ─────────────────────────────────────────────────────────────────
+// Build a pool of words spanning levels 3–9 for players to choose from
+var PICK_POOL=[
+  {es:'el pingüino',en:'the penguin',img:'🐧',w:['the seal','the whale']},
+  {es:'la manzana',en:'the apple',img:'🍎',w:['the orange','the banana']},
+  {es:'correr',en:'to run',img:'🏃',w:['to jump','to swim']},
+  {es:'frío',en:'cold',img:'🥶',w:['hot','warm']},
+  {es:'el tiburón',en:'the shark',img:'🦈',w:['the whale','the dolphin']},
+  {es:'rápido',en:'fast',img:'⚡',w:['slow','steady']},
+  {es:'grande',en:'big',img:'🐘',w:['small','tall']},
+  {es:'nadar',en:'to swim',img:'🏊',w:['to run','to dive']},
+  {es:'el águila',en:'the eagle',img:'🦅',w:['the hawk','the owl']},
+  {es:'por favor',en:'please',img:'🙏',w:['thank you',"you're welcome"]},
+  {es:'gracias',en:'thank you',img:'😊',w:['please','sorry']},
+  {es:'caliente',en:'hot',img:'🥵',w:['cold','cool']},
+  {es:'dormir',en:'to sleep',img:'😴',w:['to rest','to dream']},
+  {es:'el pan',en:'the bread',img:'🍞',w:['the cake','the rice']},
+  {es:'el lobo',en:'the wolf',img:'🐺',w:['the bear','the fox']}
+];
+
+function showWordPick(){
+  pickSelected=[];
+  var pool=shuf(PICK_POOL.slice()).slice(0,6);
+  // Store pool on the element for later reference
+  document.getElementById('pickgrid')._pool=pool;
+  var grid=document.getElementById('pickgrid');
+  grid.innerHTML='';
+  for(var i=0;i<pool.length;i++){
+    (function(word,idx){
+      var card=document.createElement('div');
+      card.className='pkcard';
+      card.dataset.idx=idx;
+      card.innerHTML='<div class="pkes">'+word.img+'</div><div class="pkword">'+word.es+'</div>';
+      card.onclick=function(){togglePick(card,idx,pool);};
+      grid.appendChild(card);
+    })(pool[i],i);
+  }
+  document.getElementById('pickhint').textContent='Select 2 words / Selecciona 2 palabras';
+  document.getElementById('pickbtn').disabled=true;
+  showOv('pick');
+}
+
+function togglePick(card,idx,pool){
+  var alreadyIdx=pickSelected.indexOf(idx);
+  if(alreadyIdx>=0){
+    // Deselect
+    pickSelected.splice(alreadyIdx,1);
+    card.classList.remove('sel');
+  } else {
+    if(pickSelected.length>=2) return; // already have 2
+    pickSelected.push(idx);
+    card.classList.add('sel');
+  }
+  var n=pickSelected.length;
+  var btn=document.getElementById('pickbtn');
+  var hint=document.getElementById('pickhint');
+  if(n===2){
+    btn.disabled=false;
+    hint.textContent='Perfect! Press Confirm to lock them in ✓';
+    hint.style.color='#34D399';
+  } else {
+    btn.disabled=true;
+    hint.textContent=(2-n)+' more to go / Elige '+(2-n)+' más';
+    hint.style.color='rgba(255,255,255,0.48)';
+  }
+}
+
+function confirmPick(){
+  if(pickSelected.length!==2) return;
+  var pool=document.getElementById('pickgrid')._pool;
+  pickedWords=[pool[pickSelected[0]],pool[pickSelected[1]]];
+  initLevel();
+}
+
+
+
+function makePts(){
+  pts=[];
+  var n=env.par==='star'?110:55;
+  for(var i=0;i<n;i++) pts.push(newPt(true));
+}
+function newPt(init){
+  var t=env.par;
+  if(t==='star') return{x:Math.random()*W,y:init?Math.random()*300:0,s:0.5+Math.random()*1.5,a:0.3+Math.random()*0.7,da:(Math.random()-0.5)*0.02,t:'star'};
+  return{x:Math.random()*W,y:init?Math.random()*H:-4,vx:-0.3-Math.random()*0.5,vy:0.6+Math.random()*(t==='hsnow'?2.4:1.2),s:1+Math.random()*(t==='hsnow'?3.8:2.3),t:t};
+}
+function tickPts(){
+  var n=env.par==='star'?110:55;
+  for(var i=0;i<pts.length;i++){
+    var p=pts[i];
+    if(p.t==='star'){
+      p.a+=p.da;
+      if(p.a<0.1||p.a>1) p.da*=-1;
+    } else {
+      p.x+=p.vx; p.y+=p.vy;
+      if(p.y>H+10){p.x=Math.random()*W;p.y=-4;}
+    }
+  }
+  while(pts.length<n) pts.push(newPt(false));
+}
+
+// ── Quiz ──────────────────────────────────────────────────────────────────────
+function showQuiz(word, word2){
+  gs='quiz'; qLocked=false;
+  var emojiEl=document.getElementById('qemoji');
+  var labelEl=document.getElementById('qlabel');
+  var wordEl=document.getElementById('qword');
+  var od=document.getElementById('qopts'); od.innerHTML='';
+
+  if(word2){
+    // ── Dual-word mode (lv >= 2) ──────────────────────────────────────────
+    labelEl.textContent='Translate BOTH words! / ¡Traduce AMBAS palabras!';
+    labelEl.style.color='#DC2626';
+    if(lv>=5){
+      emojiEl.textContent=''; emojiEl.style.display='none';
+    } else {
+      emojiEl.style.display='block';
+      emojiEl.textContent=word.img+'  '+word2.img;
+    }
+    wordEl.textContent=word.es+'  +  '+word2.es;
+    var correct=word.en+'  +  '+word2.en;
+    var wrong1=word.en+'  +  '+word2.w[0];
+    var wrong2=word.w[0]+'  +  '+word2.en;
+    var opts=shuf([correct,wrong1,wrong2]);
+    for(var i=0;i<opts.length;i++){
+      (function(opt){
+        var b=document.createElement('button');
+        b.className='qo'; b.textContent=opt;
+        b.onclick=function(){answerQuiz(opt,correct,b,od);};
+        od.appendChild(b);
+      })(opts[i]);
+    }
+  } else {
+    // ── Single-word mode (lv 0-1) ─────────────────────────────────────────
+    labelEl.textContent='What does this mean? / ¿Qué significa?';
+    labelEl.style.color='#999';
+    if(lv>=5){
+      emojiEl.textContent=''; emojiEl.style.display='none';
+    } else {
+      emojiEl.style.display='block';
+      emojiEl.textContent=word.img;
+    }
+    wordEl.textContent=word.es;
+    var opts=shuf([word.en].concat(word.w));
+    for(var i=0;i<opts.length;i++){
+      (function(opt){
+        var b=document.createElement('button');
+        b.className='qo'; b.textContent=opt;
+        b.onclick=function(){answerQuiz(opt,word.en,b,od);};
+        od.appendChild(b);
+      })(opts[i]);
+    }
+  }
+  showOv('quiz');
+}
+
+function answerQuiz(chosen,correct,btn,od){
+  if(qLocked) return;
+  qLocked=true;
+  var btns=od.querySelectorAll('.qo');
+  for(var i=0;i<btns.length;i++) btns[i].onclick=null;
+  if(chosen===correct){
+    btn.classList.add('ok');
+    lvSc+=10+lv*5;
+    br.x-=65;
+    setTimeout(closeQuiz,700);
+  } else {
+    btn.classList.add('no');
+    for(var j=0;j<btns.length;j++){if(btns[j].textContent===correct) btns[j].classList.add('ok');}
+    lvSc=Math.max(0,lvSc-5);
+    br.x+=85;
+    shk.t=0.5;
+    setTimeout(closeQuiz,1400);
+  }
+}
+
+function closeQuiz(){
+  qLocked=false;
+  if(gs==='quiz'){
+    showOv('__none__');
+    gs='playing';
+  }
+}
+
+// ── Bear Glimpses ─────────────────────────────────────────────────────────────
+function tickGlimpses(dt){
+  // Countdown to next glimpse
+  nextGlimpse-=dt;
+  if(nextGlimpse<=0){
+    // Spawn a new glimpse — more frequent when timer is running low
+    var interval=timer<10?0.75+Math.random()*0.9:timer<20?1.5+Math.random()*1.75:3.5+Math.random()*3;
+    nextGlimpse=interval;
+    // Weight: claws and teeth more common when close to caught, eyes at all times
+    var roll=Math.random();
+    var type;
+    if(timer<15) type=roll<0.35?0:roll<0.65?1:roll<0.85?2:3;
+    else type=roll<0.3?0:roll<0.5?1:roll<0.75?2:3;
+    glimpses.push({type:type,life:1.0+Math.random()*0.5,maxLife:1.0+Math.random()*0.5,ox:Math.random()*60,oy:Math.random()*30});
+  }
+  // Tick existing
+  for(var i=glimpses.length-1;i>=0;i--){
+    glimpses[i].life-=dt;
+    if(glimpses[i].life<=0) glimpses.splice(i,1);
+  }
+}
+
+function glimpseAlpha(g, maxA){
+  var n=g.life/g.maxLife; // 1=just spawned → 0=gone
+  // Fade in first 18%, hold, fade out last 25%
+  var a=n<0.25?n/0.25:n>0.82?(1-n)/0.18:1;
+  return Math.max(0,Math.min(1,a))*maxA;
+}
+
+function drawGlimpses(){
+  if(!env) return;
+  for(var i=0;i<glimpses.length;i++){
+    var g=glimpses[i];
+    cx.save();
+    if(g.type===0) drawClawsRight(g);
+    else if(g.type===1) drawTeethBottom(g);
+    else if(g.type===2) drawBearEyes(g);
+    else drawClawsTop(g);
+    cx.restore();
+  }
+}
+
+function drawClawsRight(g){
+  var a=glimpseAlpha(g,0.78);
+  var bx=W, by=GY-75+g.oy;
+  // Furry paw base
+  cx.fillStyle='rgba(55,40,25,'+a*0.4+')';
+  cx.beginPath();cx.ellipse(bx-4,by+10,16,34,0,0,Math.PI*2);cx.fill();
+  // 4 curved claws extending inward
+  var offsets=[-28,-8,12,32];
+  for(var i=0;i<4;i++){
+    var sy=by+offsets[i];
+    // claw gradient: thick at base, thin at tip
+    cx.strokeStyle='rgba(55,38,18,'+a+')';
+    cx.lineWidth=4-i*0.4;
+    cx.lineCap='round';
+    cx.beginPath();
+    cx.moveTo(bx, sy);
+    cx.bezierCurveTo(bx-28,sy+4, bx-46,sy+18, bx-32,sy+36);
+    cx.stroke();
+    // Highlight edge
+    cx.strokeStyle='rgba(120,95,60,'+a*0.45+')';
+    cx.lineWidth=1.5;
+    cx.beginPath();
+    cx.moveTo(bx-2, sy);
+    cx.bezierCurveTo(bx-30,sy+2, bx-47,sy+16, bx-33,sy+34);
+    cx.stroke();
+  }
+}
+
+function drawClawsTop(g){
+  var a=glimpseAlpha(g,0.72);
+  var bx=W-120+g.ox, by=0;
+  cx.fillStyle='rgba(55,40,25,'+a*0.35+')';
+  cx.beginPath();cx.ellipse(bx,by+6,30,12,0,0,Math.PI*2);cx.fill();
+  var offsets=[-24,-6,12,30];
+  for(var i=0;i<4;i++){
+    var sx=bx+offsets[i];
+    cx.strokeStyle='rgba(55,38,18,'+a+')';
+    cx.lineWidth=3.5-i*0.3;
+    cx.lineCap='round';
+    cx.beginPath();
+    cx.moveTo(sx, by);
+    cx.bezierCurveTo(sx-4,by+28, sx-18,by+44, sx-34,by+32);
+    cx.stroke();
+    cx.strokeStyle='rgba(120,95,60,'+a*0.4+')';
+    cx.lineWidth=1.5;
+    cx.beginPath();
+    cx.moveTo(sx-1,by);
+    cx.bezierCurveTo(sx-3,by+27,sx-17,by+43,sx-33,by+31);
+    cx.stroke();
+  }
+}
+
+function drawTeethBottom(g){
+  var a=glimpseAlpha(g,0.82);
+  var baseY=H;
+  // Dark jaw/gum backing
+  cx.fillStyle='rgba(22,10,6,'+a*0.88+')';
+  cx.fillRect(W/2-96,baseY-22,192,26);
+  // Gum line (pink-ish)
+  cx.fillStyle='rgba(140,60,60,'+a*0.7+')';
+  cx.fillRect(W/2-96,baseY-22,192,8);
+  // Teeth — alternating heights for realism
+  var toothW=24, gap=3, n=6;
+  var startX=W/2-((toothW+gap)*n)/2+gap/2;
+  var heights=[34,46,40,44,38,32];
+  cx.fillStyle='rgba(238,232,215,'+a*0.95+')';
+  for(var i=0;i<n;i++){
+    var tx=startX+i*(toothW+gap);
+    var th=heights[i];
+    cx.beginPath();
+    cx.moveTo(tx,baseY-14);
+    cx.lineTo(tx+toothW/2,baseY-14-th);
+    cx.lineTo(tx+toothW,baseY-14);
+    cx.closePath(); cx.fill();
+    // Tooth shadow edge
+    cx.strokeStyle='rgba(180,170,145,'+a*0.5+')';
+    cx.lineWidth=1;
+    cx.beginPath();
+    cx.moveTo(tx,baseY-14);
+    cx.lineTo(tx+toothW/2,baseY-14-th);
+    cx.stroke();
+  }
+}
+
+function drawBearEyes(g){
+  var a=glimpseAlpha(g,0.9);
+  // Position: upper-right area, slightly randomised
+  var ex=W-22+g.ox*0.3, ey=55+g.oy;
+  // Dark shadow blob behind eyes
+  cx.fillStyle='rgba(0,0,0,'+a*0.55+')';
+  cx.beginPath();cx.ellipse(ex-6,ey,52,30,0,0,Math.PI*2);cx.fill();
+  // Fur around eyes
+  cx.fillStyle='rgba(35,25,15,'+a*0.6+')';
+  cx.beginPath();cx.ellipse(ex-6,ey,44,24,-0.1,0,Math.PI*2);cx.fill();
+  // Sclera/iris — amber-orange glow
+  var eyePositions=[{x:ex-22,y:ey,rx:10,ry:8,ang:-0.1},{x:ex+12,y:ey,rx:10,ry:8,ang:0.1}];
+  for(var i=0;i<2;i++){
+    var ep=eyePositions[i];
+    // Glow halo
+    cx.fillStyle='rgba(220,120,0,'+a*0.28+')';
+    cx.beginPath();cx.ellipse(ep.x,ep.y,ep.rx+5,ep.ry+4,ep.ang,0,Math.PI*2);cx.fill();
+    // Iris
+    cx.fillStyle='rgba(215,115,0,'+a*0.92+')';
+    cx.beginPath();cx.ellipse(ep.x,ep.y,ep.rx,ep.ry,ep.ang,0,Math.PI*2);cx.fill();
+    // Pupil
+    cx.fillStyle='rgba(0,0,0,'+a+')';
+    cx.beginPath();cx.ellipse(ep.x,ep.y,ep.rx*0.38,ep.ry*0.9,ep.ang,0,Math.PI*2);cx.fill();
+    // Shine dot
+    cx.fillStyle='rgba(255,255,255,'+a*0.7+')';
+    cx.beginPath();cx.arc(ep.x-3,ep.y-2,2.2,0,Math.PI*2);cx.fill();
+  }
+}
+
+
+// ── Obstacles ─────────────────────────────────────────────────────────────────
+function spawnObs(){
+  var t=Math.random()>0.52?'crack':'rock';
+  if(t==='crack') obs.push({sx:W+20,type:'crack',w:28+Math.random()*24,h:12,hit:false});
+  else obs.push({sx:W+20,type:'rock',w:22+Math.random()*14,h:26+Math.random()*20,hit:false});
+}
+
+function doStumble(){
+  lvSc=Math.max(0,lvSc-1); br.x+=80; shk.t=0.45; stumbCd=1.2;
+}
+
+// ── Update ────────────────────────────────────────────────────────────────────
+function update(dt){
+  gt+=dt; timer-=dt;
+  if(timer<=0){timer=0;doGameOver('time');return;}
+
+  var spd=150+lv*10;
+  scrollX+=spd*dt; dist+=spd*dt;
+  if(dist>=LDIST){doLevelDone();return;}
+
+  // Player physics
+  pl.t+=dt;
+  if(!pl.gr){
+    pl.vy+=GRAV; pl.y+=pl.vy;
+    if(pl.y>=GY){pl.y=GY;pl.vy=0;pl.gr=true;}
+  }
+  if(stumbCd>0) stumbCd-=dt;
+
+  // Spawn obstacle
+  if(dist>=nextObs){spawnObs();nextObs=dist+260+Math.random()*200;}
+
+  // Move obstacles & collision
+  for(var i=obs.length-1;i>=0;i--){
+    obs[i].sx-=spd*dt;
+    if(obs[i].sx<-120){obs.splice(i,1);continue;}
+    if(stumbCd<=0&&!obs[i].hit){
+      var o=obs[i];
+      if(o.sx<PX+20&&o.sx+o.w>PX-20){
+        if(o.type==='crack'&&pl.gr){doStumble();o.hit=true;}
+        else if(o.type==='rock'&&pl.y>GY-o.h-8){doStumble();o.hit=true;}
+      }
+    }
+  }
+
+  // Trigger quiz word
+  if(dist>=nextWord){
+    if(!wq.length) wq=shuf(WORDS[lv].slice().concat(lv>=2?pickedWords:[]));
+    var word=wq.shift();
+    var word2=null;
+    if(lv>=2){
+      if(!wq.length) wq=shuf(WORDS[lv].slice().concat(pickedWords));
+      word2=wq.shift();
+    }
+    nextWord=dist+380+Math.random()*180;
+    showQuiz(word,word2);
+    return;
+  }
+
+  // Bear
+  br.x+=br.spd*dt;
+  if(br.x>=PX-42){doGameOver('caught');return;}
+
+  tickPts();
+  tickGlimpses(dt);
+
+  if(shk.t>0){
+    shk.t-=dt;
+    shk.x=(Math.random()-0.5)*8*Math.min(shk.t*5,1);
+    shk.y=(Math.random()-0.5)*5*Math.min(shk.t*5,1);
+  } else {shk.x=0;shk.y=0;}
+}
+
+// ── Main Loop ─────────────────────────────────────────────────────────────────
+function loop(ts){
+  var dt=Math.min((ts-lastTs)/1000,0.05); lastTs=ts;
+
+  if(gs==='paused'){
+    lastTs=ts; // keep resetting so no time jump on resume
+    render();
+    requestAnimationFrame(loop);
+    return;
+  }
+
+  if(gs==='playing'){
+    update(dt);
+  } else if(gs==='quiz'){
+    // Bear slowly approaches during quiz; timer is paused
+    gt+=dt;
+    br.x+=br.spd*0.38*dt;
+    if(br.x>=PX-42){doGameOver('caught');}
+    tickPts();
+    tickGlimpses(dt);
+    if(shk.t>0){shk.t-=dt;shk.x=(Math.random()-0.5)*8*Math.min(shk.t*5,1);shk.y=(Math.random()-0.5)*5*Math.min(shk.t*5,1);}
+    else{shk.x=0;shk.y=0;}
+  }
+
+  render();
+  requestAnimationFrame(loop);
+}
+
+// ── Render ────────────────────────────────────────────────────────────────────
+function render(){
+  cx.clearRect(0,0,W*1.5,H*1.5);
+  cx.save();
+  cx.scale(1.5,1.5);
+  if(shk.t>0) cx.translate(Math.round(shk.x),Math.round(shk.y));
+
+  if(!env||gs==='menu'){
+    drawMenuBg();
+  } else {
+    drawSky(); drawBgDetails(); drawPts(); drawGround();
+    drawFinish(); drawObs(); drawBear(); drawPlayer(); drawHUD();
+    drawGlimpses();
+  }
+  cx.restore();
+}
+
+function drawMenuBg(){
+  cx.fillStyle='#050020'; cx.fillRect(0,0,W,H);
+  // Stars
+  cx.fillStyle='rgba(255,255,255,0.82)';
+  for(var i=0;i<120;i++){
+    var sx=(i*233+17)%W, sy=(i*137+43)%310, sr=i%6===0?1.5:i%3===0?0.9:0.5;
+    cx.beginPath();cx.arc(sx,sy,sr,0,Math.PI*2);cx.fill();
+  }
+  // Planet
+  cx.fillStyle='rgba(100,50,158,0.48)'; cx.beginPath();cx.arc(620,82,50,0,Math.PI*2);cx.fill();
+  cx.strokeStyle='rgba(175,120,60,0.32)';cx.lineWidth=7;
+  cx.beginPath();cx.ellipse(620,82,80,12,0.27,0,Math.PI*2);cx.stroke();
+  // Ground
+  cx.fillStyle='#121840'; cx.fillRect(0,GY,W,H-GY);
+  cx.fillStyle='#1C2860'; cx.fillRect(0,GY,W,10);
+}
+
+function drawSky(){
+  var g=cx.createLinearGradient(0,0,0,GY);
+  g.addColorStop(0,env.s0); g.addColorStop(1,env.s1);
+  cx.fillStyle=g; cx.fillRect(0,0,W,GY+4);
+}
+
+function drawBgDetails(){
+  var ox=scrollX*0.18;
+  if(env.n==='arctic'||env.n==='blizzard'){
+    for(var i=0;i<9;i++){
+      var bx=((i*195-ox)%1650+1650)%1650-60, bh=40+(i*37)%72;
+      cx.fillStyle='rgba(185,220,255,'+(0.18+i%3*0.06)+')';
+      cx.beginPath();cx.moveTo(bx,GY);cx.lineTo(bx-bh*0.55,GY-bh);cx.lineTo(bx+bh*0.62,GY-bh*0.48);cx.lineTo(bx+bh*0.38,GY);cx.closePath();cx.fill();
+    }
+  }
+  if(env.n==='aurora'){
+    for(var i=0;i<3;i++){
+      var hue=155+i*48, alpha=0.08+Math.sin(gt*0.45+i*1.2)*0.038;
+      cx.fillStyle='hsla('+hue+',78%,56%,'+alpha+')';
+      cx.beginPath();cx.moveTo(0,38+i*78);
+      for(var x=0;x<=W;x+=28) cx.lineTo(x,54+i*78+Math.sin(x/95+gt*0.5+i*1.1)*19);
+      cx.lineTo(W,200+i*78);cx.lineTo(W,38+i*78);cx.closePath();cx.fill();
+    }
+    for(var i=0;i<6;i++){
+      var bx=((i*190-ox*0.9)%1400+1400)%1400-60, bh=35+(i*41)%58;
+      cx.fillStyle='rgba(90,170,185,0.18)';
+      cx.beginPath();cx.moveTo(bx,GY);cx.lineTo(bx-bh*0.5,GY-bh);cx.lineTo(bx+bh*0.6,GY-bh*0.5);cx.lineTo(bx+bh*0.35,GY);cx.closePath();cx.fill();
+    }
+  }
+  if(env.n==='space'){
+    var px=((540-scrollX*0.06)%1100+1100)%1100;
+    cx.fillStyle='rgba(95,48,150,0.46)';cx.beginPath();cx.arc(px,78,44,0,Math.PI*2);cx.fill();
+    cx.strokeStyle='rgba(170,115,55,0.28)';cx.lineWidth=6;
+    cx.beginPath();cx.ellipse(px,78,72,12,0.26,0,Math.PI*2);cx.stroke();
+  }
+}
+
+function drawPts(){
+  for(var i=0;i<pts.length;i++){
+    var p=pts[i];
+    if(p.t==='star'){
+      cx.globalAlpha=Math.max(0.05,Math.min(1,p.a));
+      cx.fillStyle='#fff';cx.beginPath();cx.arc(p.x,p.y,p.s,0,Math.PI*2);cx.fill();
+      cx.globalAlpha=1;
+    } else {
+      cx.fillStyle='rgba(255,255,255,'+(p.t==='hsnow'?0.58:0.8)+')';
+      cx.beginPath();cx.arc(p.x,p.y,p.s/2,0,Math.PI*2);cx.fill();
+    }
+  }
+}
+
+function drawGround(){
+  cx.fillStyle=env.g; cx.fillRect(0,GY+10,W,H-GY);
+  cx.fillStyle=env.gt; cx.fillRect(0,GY,W,10);
+  cx.strokeStyle='rgba(200,230,255,0.35)';cx.lineWidth=1;
+  for(var i=0;i<12;i++){
+    var lx=((i*108-scrollX*0.38)%1300+1300)%1300;
+    cx.beginPath();cx.moveTo(lx,GY+13);cx.lineTo(lx+55,GY+13);cx.stroke();
+  }
+}
+
+function drawFinish(){
+  var fx=PX+(LDIST-dist);
+  if(fx<-60||fx>W+60) return;
+  // Pole
+  cx.fillStyle='#666';cx.fillRect(fx-2,GY-115,4,115);
+  // Flag
+  cx.fillStyle='#EF4444';
+  cx.beginPath();cx.moveTo(fx+2,GY-115);cx.lineTo(fx+44,GY-100);cx.lineTo(fx+2,GY-85);cx.closePath();cx.fill();
+  // Checkerboard at ground
+  for(var col=0;col<4;col++) for(var row=0;row<2;row++){
+    cx.fillStyle=(col+row)%2===0?'#222':'#fff';
+    cx.fillRect(fx-46+col*23,GY+row*6,23,6);
+  }
+  cx.fillStyle='#FCD34D';cx.font='bold 12px system-ui';cx.textAlign='center';
+  cx.fillText('META!',fx+22,GY-120);cx.textAlign='left';
+}
+
+function drawObs(){
+  for(var i=0;i<obs.length;i++){
+    var o=obs[i];
+    if(o.type==='crack'){
+      // Ice gap
+      cx.fillStyle=env.n==='space'?'#000022':'#0A5CA0';
+      cx.fillRect(o.sx,GY,o.w,14);
+      cx.fillStyle='rgba(0,0,0,0.25)';
+      cx.fillRect(o.sx,GY,4,14);cx.fillRect(o.sx+o.w-4,GY,4,14);
+      // Shark fin in non-space envs
+      if(env.n!=='space'){
+        var fv=Math.sin(gt*2.4+o.sx*0.022);
+        if(fv>0.32){
+          var fh=(fv-0.32)*26;
+          cx.fillStyle='#445566';
+          cx.beginPath();cx.moveTo(o.sx+o.w/2,GY-fh);cx.lineTo(o.sx+o.w/2-8,GY+1);cx.lineTo(o.sx+o.w/2+11,GY+1);cx.closePath();cx.fill();
+        }
+      }
+    } else {
+      // Ice boulder / rock
+      cx.fillStyle=env.n==='space'?'#555568':'#7A9098';
+      cx.beginPath();cx.ellipse(o.sx+o.w/2,GY-o.h/2+2,o.w/2+3,o.h/2+3,0,0,Math.PI*2);cx.fill();
+      cx.fillStyle=env.n==='space'?'#444458':'#5A7080';
+      cx.beginPath();cx.ellipse(o.sx+o.w/2,GY-o.h/2+2,o.w/2,o.h/2,0,0,Math.PI*2);cx.fill();
+      cx.fillStyle='rgba(255,255,255,0.1)';
+      cx.beginPath();cx.ellipse(o.sx+o.w/2-5,GY-o.h*0.7,o.w*0.17,o.h*0.13,-0.28,0,Math.PI*2);cx.fill();
+    }
+  }
+}
+
+// ── Bear colour palettes per level ───────────────────────────────────────────
+var BEAR_TYPES=[
+  {name:'Polar',   body:'#EAEAEA',dark:'#D0D0D0',belly:'#F5F5F5',ear:'#F5A0AE',snout:'#D8D8D8',nose:'#333',  outline:'#CCC'},
+  {name:'Black',   body:'#2A2A2A',dark:'#111111',belly:'#3D3D3D',ear:'#1A1A1A',snout:'#3A3A3A',nose:'#111',  outline:'#111'},
+  {name:'Gold',    body:'#FFD700',dark:'#B8860B',belly:'#FFF176',ear:'#B8860B',snout:'#E6B800',nose:'#7A5500',outline:'#B8860B',gold:true},
+  {name:'Red',     body:'#B03A2E',dark:'#7B241C',belly:'#C85B4E',ear:'#7B241C',snout:'#C04535',nose:'#3B0F0A',outline:'#7B241C'},
+  {name:'Brown',   body:'#7B4A1E',dark:'#4E2D0A',belly:'#9B6535',ear:'#4E2D0A',snout:'#8B5525',nose:'#1A0A00',outline:'#4E2D0A'},
+  {name:'Gold',    body:'#FFD700',dark:'#B8860B',belly:'#FFF176',ear:'#B8860B',snout:'#E6B800',nose:'#7A5500',outline:'#B8860B',gold:true},
+  {name:'Black',   body:'#2A2A2A',dark:'#111111',belly:'#3D3D3D',ear:'#1A1A1A',snout:'#3A3A3A',nose:'#111',  outline:'#111'},
+  {name:'Blue',    body:'#2E5FA3',dark:'#1A3D70',belly:'#4A7FCC',ear:'#1A3D70',snout:'#3A6BBF',nose:'#0A1E40',outline:'#1A3D70'},
+  {name:'Zombie',  body:'#8BC48A',dark:'#4A7A49',belly:'#A8D8A7',ear:'#6AAD69',snout:'#7AB87A',nose:'#2A4A29',outline:'#4A7A49',zombie:true},
+  {name:'Gold',    body:'#FFD700',dark:'#B8860B',belly:'#FFF176',ear:'#B8860B',snout:'#E6B800',nose:'#7A5500',outline:'#B8860B',gold:true}
+];
+
+// ── Draw Bear ─────────────────────────────────────────────────────────────────
+function drawBear(){
+  var bc=BEAR_TYPES[Math.min(lv,BEAR_TYPES.length-1)];
+  var bx=Math.max(10, br.x), by=GY;
+
+  // Full running gait — legs alternate with gt
+  var run=Math.sin(gt*(9+lv*0.3));
+  var rl1=run*0.55,  rl2=-run*0.55;   // hind legs
+  var ra1=-run*0.5,  ra2=run*0.5;     // arms
+
+  // Shadow (stretches when running faster)
+  cx.fillStyle='rgba(0,0,0,0.13)';
+  cx.beginPath();cx.ellipse(bx+6,by+5,36,8,0,0,Math.PI*2);cx.fill();
+
+  // Hind legs (running alternation)
+  cx.fillStyle=bc.dark;
+  cx.save();cx.translate(bx-8,by-6);cx.rotate(rl1);
+    cx.fillRect(-5,0,11,24);
+    cx.fillStyle=bc.body;cx.fillRect(-6,20,13,7); // paw
+  cx.restore();
+  cx.save();cx.translate(bx+10,by-6);cx.rotate(rl2);
+    cx.fillStyle=bc.dark;cx.fillRect(-5,0,11,24);
+    cx.fillStyle=bc.body;cx.fillRect(-6,20,13,7);
+  cx.restore();
+
+  // Body
+  cx.fillStyle=bc.body;
+  cx.beginPath();cx.ellipse(bx,by-32,29,22,0.05,0,Math.PI*2);cx.fill();
+  cx.strokeStyle=bc.outline;cx.lineWidth=1.5;cx.stroke();
+  // Belly patch
+  cx.fillStyle=bc.belly;
+  cx.beginPath();cx.ellipse(bx+1,by-28,14,13,0,0,Math.PI*2);cx.fill();
+
+  // Front arms (pumping during run)
+  cx.fillStyle=bc.dark;
+  cx.save();cx.translate(bx-22,by-46);cx.rotate(ra1-0.14);
+    cx.fillRect(-5,0,11,21);
+    cx.fillStyle=bc.body;cx.fillRect(-6,18,13,7); // paw
+  cx.restore();
+  cx.save();cx.translate(bx+16,by-46);cx.rotate(ra2+0.14);
+    cx.fillStyle=bc.dark;cx.fillRect(-5,0,11,21);
+    cx.fillStyle=bc.body;cx.fillRect(-6,18,13,7);
+  cx.restore();
+
+  // Head (slight bob with run)
+  var bob=Math.abs(run)*2;
+  cx.fillStyle=bc.body;
+  cx.beginPath();cx.arc(bx+16,by-63-bob,21,0,Math.PI*2);cx.fill();
+  cx.strokeStyle=bc.outline;cx.lineWidth=1.5;cx.stroke();
+
+  // Ears
+  for(var i=0;i<2;i++){
+    var ex=bx+6+i*21;
+    cx.fillStyle=bc.dark;cx.beginPath();cx.arc(ex,by-82-bob,9,0,Math.PI*2);cx.fill();
+    cx.fillStyle=bc.ear; cx.beginPath();cx.arc(ex,by-82-bob,5,0,Math.PI*2);cx.fill();
+  }
+
+  // Eyes (angry — brow + red iris for scary effect)
+  cx.fillStyle='#111';
+  cx.beginPath();cx.arc(bx+10,by-64-bob,3.2,0,Math.PI*2);cx.fill();
+  cx.beginPath();cx.arc(bx+22,by-64-bob,3.2,0,Math.PI*2);cx.fill();
+  // Angry brow lines
+  cx.strokeStyle='#111';cx.lineWidth=2;cx.lineCap='round';
+  cx.beginPath();cx.moveTo(bx+7,by-69-bob);cx.lineTo(bx+14,by-67-bob);cx.stroke();
+  cx.beginPath();cx.moveTo(bx+25,by-69-bob);cx.lineTo(bx+19,by-67-bob);cx.stroke();
+  // Eye shine
+  cx.fillStyle='rgba(255,255,255,0.7)';
+  cx.beginPath();cx.arc(bx+11,by-65-bob,1.1,0,Math.PI*2);cx.fill();
+  cx.beginPath();cx.arc(bx+23,by-65-bob,1.1,0,Math.PI*2);cx.fill();
+
+  // Snout
+  cx.fillStyle=bc.snout;cx.beginPath();cx.ellipse(bx+16,by-55-bob,9,6,0,0,Math.PI*2);cx.fill();
+  cx.fillStyle=bc.nose; cx.beginPath();cx.ellipse(bx+16,by-56-bob,5.5,4,0,0,Math.PI*2);cx.fill();
+  // Snarl mouth
+  cx.strokeStyle='#555';cx.lineWidth=1.8;cx.lineCap='round';
+  cx.beginPath();cx.moveTo(bx+10,by-61-bob);cx.lineTo(bx+16,by-58-bob);cx.stroke();
+  cx.beginPath();cx.moveTo(bx+22,by-61-bob);cx.lineTo(bx+16,by-58-bob);cx.stroke();
+
+  // ── Wings (zombie bear only) ──────────────────────────────────────────────
+  if(bc.zombie){
+    var wflap=Math.sin(gt*6)*0.28; // fast flap
+    // Left wing
+    cx.save();cx.translate(bx-4,by-44);cx.rotate(-0.3+wflap);
+      cx.fillStyle='#FF9EDE'; // pink
+      cx.beginPath();
+      cx.moveTo(0,0);
+      cx.bezierCurveTo(-28,-18,-38,-8,-32,12);
+      cx.bezierCurveTo(-22,8,-14,4,0,0);
+      cx.fill();
+      // Wing veins
+      cx.strokeStyle='rgba(200,50,120,0.38)';cx.lineWidth=1;cx.lineCap='round';
+      cx.beginPath();cx.moveTo(0,0);cx.lineTo(-26,-10);cx.stroke();
+      cx.beginPath();cx.moveTo(-8,2);cx.lineTo(-30,2);cx.stroke();
+    cx.restore();
+    // Right wing
+    cx.save();cx.translate(bx+28,by-44);cx.rotate(0.3-wflap);
+      cx.fillStyle='#FF9EDE';
+      cx.beginPath();
+      cx.moveTo(0,0);
+      cx.bezierCurveTo(28,-18,38,-8,32,12);
+      cx.bezierCurveTo(22,8,14,4,0,0);
+      cx.fill();
+      cx.strokeStyle='rgba(200,50,120,0.38)';cx.lineWidth=1;
+      cx.beginPath();cx.moveTo(0,0);cx.lineTo(26,-10);cx.stroke();
+      cx.beginPath();cx.moveTo(8,2);cx.lineTo(30,2);cx.stroke();
+    cx.restore();
+
+    // Zombie details: pink tinge on ears override
+    cx.fillStyle='#FF9EDE';
+    cx.beginPath();cx.arc(bx+6, by-82-bob,5,0,Math.PI*2);cx.fill();
+    cx.beginPath();cx.arc(bx+27,by-82-bob,5,0,Math.PI*2);cx.fill();
+
+    // Zombie cross eyes (X eyes)
+    var zey=by-64-bob;
+    cx.strokeStyle='#111';cx.lineWidth=2.2;cx.lineCap='round';
+    cx.beginPath();cx.moveTo(bx+7,zey-3);cx.lineTo(bx+13,zey+3);cx.stroke();
+    cx.beginPath();cx.moveTo(bx+13,zey-3);cx.lineTo(bx+7,zey+3);cx.stroke();
+    cx.beginPath();cx.moveTo(bx+19,zey-3);cx.lineTo(bx+25,zey+3);cx.stroke();
+    cx.beginPath();cx.moveTo(bx+25,zey-3);cx.lineTo(bx+19,zey+3);cx.stroke();
+
+    // Zombie drool / stitches on snout
+    cx.strokeStyle='rgba(100,200,80,0.7)';cx.lineWidth=1.5;
+    cx.beginPath();cx.moveTo(bx+16,by-49-bob);cx.lineTo(bx+16,by-44-bob);cx.stroke();
+    cx.fillStyle='rgba(100,200,80,0.5)';
+    cx.beginPath();cx.arc(bx+16,by-44-bob,2.5,0,Math.PI*2);cx.fill();
+
+    // Stitches on body
+    cx.strokeStyle='rgba(30,100,30,0.55)';cx.lineWidth=1.5;cx.setLineDash([3,3]);
+    cx.beginPath();cx.moveTo(bx-6,by-50);cx.lineTo(bx+22,by-50);cx.stroke();
+    cx.setLineDash([]);
+
+    // Zombie badge (pink)
+    cx.fillStyle='rgba(140,0,80,0.65)';
+    cx.beginPath();
+    if(cx.roundRect) cx.roundRect(bx-2,by-106-bob,38,14,4);
+    else cx.rect(bx-2,by-106-bob,38,14);
+    cx.fill();
+    cx.fillStyle='#FF9EDE';cx.font='bold 8px system-ui';cx.textAlign='center';
+    cx.fillText('🧟 ZOMBIE',bx+16,by-95-bob);
+    cx.textAlign='left';
+
+  } else if(bc.gold){
+    var cx2=bx+16, cy2=by-87-bob;
+    // Golden glow pulse
+    var gp=0.3+Math.abs(Math.sin(gt*2.8))*0.4;
+    cx.shadowColor='rgba(255,215,0,'+gp+')';cx.shadowBlur=12;
+
+    // Crown base band
+    cx.fillStyle='#FFD700';
+    cx.fillRect(cx2-11,cy2,22,8);
+    // Crown notch cut-outs (3 zigzag points)
+    cx.fillStyle=bc.body; // hide notches using body colour
+    cx.fillRect(cx2-11,cy2,5,5);
+    cx.fillRect(cx2-3, cy2,6,5);
+    cx.fillRect(cx2+6, cy2,5,5);
+    // Crown points
+    cx.fillStyle='#FFD700';
+    cx.beginPath();cx.moveTo(cx2-11,cy2);cx.lineTo(cx2-8,cy2-9);cx.lineTo(cx2-5,cy2);cx.closePath();cx.fill();
+    cx.beginPath();cx.moveTo(cx2-3, cy2);cx.lineTo(cx2+0, cy2-13);cx.lineTo(cx2+3, cy2);cx.closePath();cx.fill();
+    cx.beginPath();cx.moveTo(cx2+5, cy2);cx.lineTo(cx2+8, cy2-9); cx.lineTo(cx2+11,cy2);cx.closePath();cx.fill();
+    // Gems on crown
+    cx.fillStyle='#EF4444';cx.beginPath();cx.arc(cx2,   cy2+4,2.5,0,Math.PI*2);cx.fill(); // red centre
+    cx.fillStyle='#60A5FA';cx.beginPath();cx.arc(cx2-7, cy2+4,1.8,0,Math.PI*2);cx.fill(); // blue left
+    cx.fillStyle='#60A5FA';cx.beginPath();cx.arc(cx2+7, cy2+4,1.8,0,Math.PI*2);cx.fill(); // blue right
+    cx.shadowBlur=0; cx.shadowColor='transparent';
+
+    // Sparkle stars around crown
+    var st=gt*1.8;
+    var sparks=[{dx:-16,dy:-8},{dx:16,dy:-10},{dx:0,dy:-20},{dx:-10,dy:-20},{dx:12,dy:-18}];
+    for(var si=0;si<sparks.length;si++){
+      var sa=0.5+Math.sin(st+si*1.3)*0.5;
+      if(sa<0.1) continue;
+      cx.globalAlpha=sa;
+      cx.fillStyle='#FFD700';
+      var sx2=cx2+sparks[si].dx, sy2=cy2+sparks[si].dy, sr=1.4+Math.sin(st*0.7+si)*0.6;
+      // 4-point star
+      cx.beginPath();
+      cx.moveTo(sx2,sy2-sr*2.2);cx.lineTo(sx2+sr*0.5,sy2-sr*0.5);
+      cx.lineTo(sx2+sr*2.2,sy2);cx.lineTo(sx2+sr*0.5,sy2+sr*0.5);
+      cx.lineTo(sx2,sy2+sr*2.2);cx.lineTo(sx2-sr*0.5,sy2+sr*0.5);
+      cx.lineTo(sx2-sr*2.2,sy2);cx.lineTo(sx2-sr*0.5,sy2-sr*0.5);
+      cx.closePath();cx.fill();
+      cx.globalAlpha=1;
+    }
+
+    // Gold badge
+    cx.fillStyle='rgba(120,80,0,0.7)';
+    cx.beginPath();
+    if(cx.roundRect) cx.roundRect(cx2-18,by-104-bob,36,14,4);
+    else cx.rect(cx2-18,by-104-bob,36,14);
+    cx.fill();
+    cx.fillStyle='#FFD700';cx.font='bold 8px system-ui';cx.textAlign='center';
+    cx.fillText('★ GOLD ★',cx2,by-93-bob);
+    cx.textAlign='left';
+  } else {
+    // Standard name badge
+    cx.fillStyle='rgba(0,0,0,0.48)';
+    cx.beginPath();
+    if(cx.roundRect) cx.roundRect(bx,by-100-bob,32,14,4);
+    else cx.rect(bx,by-100-bob,32,14);
+    cx.fill();
+    cx.fillStyle='rgba(255,255,255,0.85)';cx.font='bold 8px system-ui';cx.textAlign='center';
+    cx.fillText(bc.name,bx+16,by-89-bob);
+    cx.textAlign='left';
+  }
+}
+
+// ── Draw Player ───────────────────────────────────────────────────────────────
+function drawPlayer(){
+  var x=PX, y=pl.y, t=pl.t;
+  var flicker=stumbCd>0&&Math.floor(stumbCd*10)%2===0;
+  if(flicker) cx.globalAlpha=0.28;
+
+  // Running gait — full alternating legs and arms while on ground
+  var inAir=!pl.gr;
+  var run=inAir?0:Math.sin(t*11);   // stride cycle
+  var bob=inAir?0:Math.abs(run)*3;  // body bob
+  var tilt=inAir?-0.18:run*0.08;    // slight forward lean when running
+
+  // How panicked? (more panic as bear closes in)
+  var gap=PX-br.x;
+  var panic=Math.max(0,Math.min(1,1-gap/280)); // 0=calm 1=full panic
+
+  // Shadow
+  cx.fillStyle='rgba(0,0,0,0.08)';
+  cx.beginPath();cx.ellipse(x,GY+4,14,4,0,0,Math.PI*2);cx.fill();
+
+  cx.save();
+  cx.translate(x, y);
+  cx.rotate(tilt);
+
+  // ── Legs ─────────────────────────────────────────────────────────────────
+  // Back leg
+  var ll1=inAir? 0.5: run*0.72;
+  cx.save();cx.translate(-5,-20);cx.rotate(ll1);
+    cx.fillStyle='#1E3A9F';cx.fillRect(-5,0,11,22);
+    // Knee bend when running
+    cx.save();cx.translate(0,22);cx.rotate(inAir?0.4:-run*0.5);
+      cx.fillStyle='#1E3A9F';cx.fillRect(-5,0,10,16);
+      cx.fillStyle='#4B2810';cx.fillRect(-6,14,13,8); // shoe
+    cx.restore();
+  cx.restore();
+
+  // Front leg
+  var ll2=inAir?-0.5:-run*0.72;
+  cx.save();cx.translate(5,-20);cx.rotate(ll2);
+    cx.fillStyle='#16307A';cx.fillRect(-5,0,11,22);
+    cx.save();cx.translate(0,22);cx.rotate(inAir?-0.4:run*0.5);
+      cx.fillStyle='#16307A';cx.fillRect(-5,0,10,16);
+      cx.fillStyle='#4B2810';cx.fillRect(-6,14,13,8);
+    cx.restore();
+  cx.restore();
+
+  // ── Body ─────────────────────────────────────────────────────────────────
+  cx.fillStyle='#3B82F6';cx.fillRect(-13,-59+bob,26,39);
+  cx.fillStyle='#DC2626';cx.fillRect(-13,-59+bob,26,7); // red stripe
+
+  // ── Arms (pumping hard) ───────────────────────────────────────────────────
+  var aa1=inAir?-0.7:-run*0.75-0.15;
+  var aa2=inAir? 0.7: run*0.75+0.15;
+
+  // Back arm
+  cx.save();cx.translate(-13,-51+bob);cx.rotate(aa1);
+    cx.fillStyle='#3B82F6';cx.fillRect(-4,0,9,18);
+    cx.save();cx.translate(0,18);cx.rotate(inAir?0:run*0.4);
+      cx.fillStyle='#3B82F6';cx.fillRect(-4,0,9,12);
+      cx.fillStyle='#FBBF24';cx.beginPath();cx.arc(0,13,4.5,0,Math.PI*2);cx.fill(); // fist
+    cx.restore();
+  cx.restore();
+
+  // Front arm
+  cx.save();cx.translate(13,-51+bob);cx.rotate(aa2);
+    cx.fillStyle='#2563EB';cx.fillRect(-4,0,9,18);
+    cx.save();cx.translate(0,18);cx.rotate(inAir?0:-run*0.4);
+      cx.fillStyle='#2563EB';cx.fillRect(-4,0,9,12);
+      cx.fillStyle='#FBBF24';cx.beginPath();cx.arc(0,13,4.5,0,Math.PI*2);cx.fill();
+    cx.restore();
+  cx.restore();
+
+  // ── Head ─────────────────────────────────────────────────────────────────
+  var hy=-72+bob;
+  cx.fillStyle='#FBBF24';cx.beginPath();cx.arc(0,hy,15,0,Math.PI*2);cx.fill();
+  // Hair
+  cx.fillStyle='#3D1800';cx.beginPath();cx.arc(0,hy-2,15,Math.PI,Math.PI*2);cx.fill();
+
+  // Sweat drops when panicking
+  if(panic>0.3){
+    cx.fillStyle='rgba(100,200,255,'+(panic*0.85)+')';
+    cx.beginPath();cx.arc(11,hy-6,2,0,Math.PI*2);cx.fill();
+    cx.beginPath();cx.moveTo(11,hy-4);cx.lineTo(9,hy+1);cx.lineTo(13,hy+1);cx.closePath();cx.fill();
+    if(panic>0.6){
+      cx.beginPath();cx.arc(14,hy-10,1.5,0,Math.PI*2);cx.fill();
+      cx.beginPath();cx.moveTo(14,hy-8);cx.lineTo(12.5,hy-4);cx.lineTo(15.5,hy-4);cx.closePath();cx.fill();
+    }
+  }
+
+  // ── Panic face ───────────────────────────────────────────────────────────
+  // Eyes — wide open & round, pupils shifted backward (looking at bear)
+  var eyeOpen=3.5+panic*1.8;
+  cx.fillStyle='#fff';
+  cx.beginPath();cx.ellipse(-5.5,hy-2,3.8,eyeOpen,0,0,Math.PI*2);cx.fill();
+  cx.beginPath();cx.ellipse(5.5,hy-2,3.8,eyeOpen,0,0,Math.PI*2);cx.fill();
+
+  // Pupils shifted LEFT (looking back at bear)
+  var pupilShift=-1.2-panic*1.2;
+  cx.fillStyle='#111';
+  cx.beginPath();cx.arc(-5.5+pupilShift,hy-2,2.2,0,Math.PI*2);cx.fill();
+  cx.beginPath();cx.arc( 5.5+pupilShift,hy-2,2.2,0,Math.PI*2);cx.fill();
+  // Tiny white shine
+  cx.fillStyle='#fff';
+  cx.beginPath();cx.arc(-5.5+pupilShift-0.8,hy-3.2,0.8,0,Math.PI*2);cx.fill();
+  cx.beginPath();cx.arc( 5.5+pupilShift-0.8,hy-3.2,0.8,0,Math.PI*2);cx.fill();
+
+  // Raised panic eyebrows
+  var browRaise=2+panic*3;
+  cx.strokeStyle='#3D1800';cx.lineWidth=2;cx.lineCap='round';
+  cx.beginPath();cx.moveTo(-9,hy-8-browRaise);cx.lineTo(-2,hy-9-browRaise);cx.stroke();
+  cx.beginPath();cx.moveTo( 9,hy-8-browRaise);cx.lineTo( 2,hy-9-browRaise);cx.stroke();
+
+  // Mouth — small "o" at low panic, wide scream at high panic
+  cx.fillStyle='#8B2000';
+  var mw=3+panic*6, mh=2+panic*5;
+  cx.beginPath();cx.ellipse(0,hy+6,mw,mh,0,0,Math.PI*2);cx.fill();
+  // Teeth
+  if(panic>0.4){
+    cx.fillStyle='#fff';
+    cx.fillRect(-mw+1,hy+5,mw*0.8,mh*0.55);
+  }
+
+  // Space helmet ring
+  if(env&&env.n==='space'){
+    cx.strokeStyle='rgba(130,195,255,0.38)';cx.lineWidth=3;
+    cx.beginPath();cx.arc(0,hy,18,0,Math.PI*2);cx.stroke();
+  }
+
+  cx.restore();
+  cx.globalAlpha=1;
+}
+
+// ── HUD ───────────────────────────────────────────────────────────────────────
+function drawHUD(){
+  // Top bar
+  cx.fillStyle='rgba(0,0,0,0.42)';cx.fillRect(0,0,W,40);
+
+  cx.fillStyle='rgba(255,255,255,0.9)';cx.font='bold 13px system-ui';cx.textAlign='left';
+  cx.fillText('LVL '+(lv+1)+'/10',12,26);
+
+  var tc=timer<10?'#F87171':timer<20?'#FCD34D':'rgba(255,255,255,0.92)';
+  cx.fillStyle=tc;cx.font='bold 16px system-ui';cx.textAlign='center';
+  cx.fillText(Math.ceil(timer)+'s',W/2,26);
+
+  cx.fillStyle='rgba(255,255,255,0.9)';cx.font='bold 13px system-ui';cx.textAlign='right';
+  cx.fillText('Score: '+lvSc,W-12,26);
+
+  // Progress bar
+  var bx=78,bw=W-156,bh=5;
+  cx.fillStyle='rgba(255,255,255,0.13)';
+  cx.beginPath();
+  if(cx.roundRect) cx.roundRect(bx,33,bw,bh,3);
+  else cx.rect(bx,33,bw,bh);
+  cx.fill();
+  var p=Math.min(1,dist/LDIST);
+  cx.fillStyle='#34D399';
+  cx.beginPath();
+  if(cx.roundRect) cx.roundRect(bx,33,bw*p,bh,3);
+  else cx.rect(bx,33,bw*p,bh);
+  cx.fill();
+
+  // Bear proximity vignette
+  var gap=PX-br.x;
+  if(gap<280){
+    cx.fillStyle='rgba(220,38,38,'+(0.14*(1-gap/280))+')';
+    cx.fillRect(0,40,W,H-40);
+  }
+
+  // Jump hint
+  if(lv===0&&gt<6&&gt>0.5){
+    cx.fillStyle='rgba(255,255,255,0.6)';cx.font='13px system-ui';cx.textAlign='center';
+    cx.fillText('SPACE or tap screen to jump!',W/2,H-16);
+  }
+  // Trademark watermark
+  cx.fillStyle='rgba(255,255,255,0.18)';cx.font='10px system-ui';cx.textAlign='right';
+  cx.fillText('© Carlton Franks',W-8,H-5);
+  cx.textAlign='left';
+}
+
+// ── Input ─────────────────────────────────────────────────────────────────────
+function tryJump(){if(gs==='playing'&&pl&&pl.gr){pl.vy=JVY;pl.gr=false;}}
+
+// ── Boot ──────────────────────────────────────────────────────────────────────
+window.addEventListener('load',function(){
+  cv=document.getElementById('c');
+  cx=cv.getContext('2d');
+
+  // Keyboard
+  document.addEventListener('keydown',function(e){
+    if(e.code==='Space'||e.code==='ArrowUp'){e.preventDefault();tryJump();}
+  });
+
+  // Canvas click (desktop fallback)
+  cv.addEventListener('click',function(){
+    if(gs==='playing') tryJump();
+  });
+
+  // Canvas touch — only fires when playing (overlays are fixed on top and block touches)
+  cv.addEventListener('touchstart',function(e){
+    e.preventDefault();
+    if(gs==='playing') tryJump();
+  },{passive:false});
+
+  requestAnimationFrame(loop);
+});
+// ── Email render (split to avoid protection scripts) ─────────────────────────
+(function(){
+  var u='Cfranks518';
+  var d='gmail';
+  var t='com';
+  var addr=u+'@'+d+'.'+t;
+  var els=['about-email','menu-email'];
+  for(var i=0;i<els.length;i++){
+    var el=document.getElementById(els[i]);
+    if(el) el.textContent=addr;
+  }
+})();
+
+</script>
+</body>
+</html>
